@@ -157,7 +157,7 @@ Class-specific options include:
 
 | Option | Effect |
 | --- | --- |
-| `hyper` | Enable clickable links (recommended). |
+| `hyper` | Enable clickable links (recommended). Without it, the PDF contains no links or other actions: `\href`, `\url`, `\ref` and `\hyperlink` typeset their text only. Omit it if a job portal rejects the file for containing "active content". |
 | `photo` | Show the header photo declared by `\cvphoto`. |
 | `noicons` | Do not show icons. May improve ATS parsing on legacy systems. |
 | `noheadingrule` | Do not typeset the rule under section headings. Without this option, a `0.4pt` line is drawn; adjust its width with `\setlength{\cvrulewidth}{width}`. |

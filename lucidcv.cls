@@ -141,7 +141,10 @@
 \@twocolumnfalse
 \onecolumn
 
-%% Load hyperref last as a convention
+%% Load hyperref last as a convention. No bookmarks without the `hyper` option.
+\if@lcv@hyper\else
+  \PassOptionsToPackage{bookmarks=false}{hyperref}
+\fi
 \RequirePackage{hyperref}
 \RequirePackage{accsupp}
 
@@ -151,10 +154,25 @@
   \let\\\space
 }
 
-%% 1) Link styling. Applied whether or not `hyper' is set.
-%% 2) Show the document title in the viewer's title bar: PDF/UA 7.1-10
-\hypersetup{hidelinks}
-\hypersetup{pdfdisplaydoctitle=true}
+%% Hyperref setup:
+\hypersetup{hidelinks}                  %% Link styling
+\hypersetup{pdfdisplaydoctitle=true}    %% Show the document title in the title bar: PDF/UA 7.1-10
+\hypersetup{pdfstartpage={}}            %% Remove "active content" (/OpenAction) from the file
+
+%% Without `hyper', every link command typesets its text only: no link annotations or actions.
+\if@lcv@hyper\else
+  \AddToHook{begindocument}{%
+    \gdef\hyper@link#1#2#3{#3\Hy@xspace@end}%
+    \global\let\hyper@linkstart\@gobbletwo
+    \gdef\hyper@linkend{\Hy@xspace@end}%
+    \gdef\hyper@linkurl#1#2{#1\Hy@xspace@end}%
+    \gdef\hyper@linkfile#1#2#3{#1\Hy@xspace@end}%
+    \gdef\hyper@linklaunch#1#2#3{#2\Hy@xspace@end}%
+    \gdef\hyper@linknamed#1#2{#2\Hy@xspace@end}%
+    \gdef\hyper@link@[#1]#2#3#4{#4\Hy@xspace@end}%
+    \gdef\Acrobatmenu#1#2{\leavevmode#2\Hy@xspace@end}%
+  }
+\fi
 
 \urlstyle{same}
 
