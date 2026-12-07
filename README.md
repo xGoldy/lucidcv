@@ -160,8 +160,7 @@ Class-specific options include:
 | `hyper` | Enable clickable links (recommended). |
 | `photo` | Show the header photo declared by `\cvphoto`. |
 | `noicons` | Do not show icons. May improve ATS parsing on legacy systems. |
-| `headingrule` | Draw a line under section headings (the default, width = `0.4pt`). Adjust with `\setlength{\cvrulewidth}{width}`. |
-| `noheadingrule` | Do not typeset the rule under section headings. |
+| `noheadingrule` | Do not typeset the rule under section headings. Without this option, a `0.4pt` line is drawn; adjust its width with `\setlength{\cvrulewidth}{width}`. |
 | `onecolumn` | Use one body column (the default). The safest choice for ATS parsing. |
 | `twocolumn` | Use two body columns. Affects the body only; the header remains unchanged. Geometry-sorting extractors may interleave the columns, reducing reading-order reliability and overall parsability. |
 | `compressed` | Tighten the document layout. Individual settings can be overridden through configuration knobs described in [Preamble](#preamble). Also sets `\cventry` to `oneline`; an explicit `oneline=` value overrides this default. |

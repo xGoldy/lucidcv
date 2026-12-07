@@ -1,7 +1,7 @@
 %% lucidcv.cls -- Lucid CV, an ATS-friendly résumé class.
 %%
 %% Author: Patrik Goldschmidt
-%% Date: 2026-08-19, last rev. 2026-10-30
+%% Date: 2026-08-19, last rev. 2026-12-07
 %%
 %% A LuaLaTeX class built around real-word-space PDF tagging, so the compiled
 %% résumé reads back correctly in ATS parsers and text extractors, not just on
@@ -43,7 +43,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \NeedsTeXFormat{LaTeX2e}[2026-06-01]
-\ProvidesClass{lucidcv}[2026/10/30 v1.1.0 Lucid CV resume class]
+\ProvidesClass{lucidcv}[2026/12/07 v1.1.1 Lucid CV resume class]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Class options
@@ -61,8 +61,7 @@
   photo          .if    = @lcv@photo,       % show header photo
   compressed     .if    = @lcv@compressed,  % tighter fonts and spacing
   noicons        .ifnot = @lcv@icons,       % strip every icon glyph, for ATS
-  headingrule    .if    = @lcv@rule,        % hairline under a \cvsection
-  noheadingrule  .ifnot = @lcv@rule,        % disable the rule
+  noheadingrule  .ifnot = @lcv@rule,        % no hairline under a \cvsection
   onecolumn      .if    = @lcv@onecolumn,   % one body column, the ATS-safe default
   twocolumn      .ifnot = @lcv@onecolumn,   % two body columns, opt in explicitly
 }
